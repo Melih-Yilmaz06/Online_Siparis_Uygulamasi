@@ -1,0 +1,47 @@
+# --- SUNUCU AYARLARI ---
+# React projen 5173'te çalıştığı için burası 8080 kalabilir
+server:
+  port: 8080
+
+spring:
+  application:
+    name: online-siparis-projesi
+
+  # --- VERİTABANI BAĞLANTI AYARLARI ---
+  # PostgreSQL (Sondaki 'online_siparis_db' kısmını kendi veritabanı adınla değiştir)
+  datasource:
+    url: jdbc:postgresql://localhost:5432/online_siparis_db
+    username: postgres
+    password: 308233
+    driver-class-name: org.postgresql.Driver
+
+  # --- JPA / HIBERNATE AYARLARI ---
+  # update: Mevcut tabloları korur, sadece değişiklikleri ekler
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    time-zone: Europe/Istanbul
+
+# --- JWT VE GÜVENLİK ---
+# Kendi gizli anahtarını buraya tanımlayabilirsin
+application:
+  security:
+    jwt:
+      secret-key: TWVsaWhFbmlzQ29rR2l6bGlBbmFodGFyMTIzNDU2Nzg5MDEyMzQ1Njc4OTA=
+      expiration: 86400000  # 24 saat (milisaniye)
+
+# Swagger / OpenAPI
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
